@@ -43,6 +43,13 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install resolver dependencies
+        # The DepotLicenseGate rule disassembles with capstone. resolve_patterns
+        # imports it lazily and, if it is missing, finds zero candidates, which
+        # fails the resolve and blocks every TOML of the new build.
+        # 5.0.6 rather than 5.0.1: 5.0.1 imports distutils, gone since Python 3.12.
+        run: python3 -m pip install --disable-pip-version-check capstone==5.0.6
+
       - name: Fetch client binaries
         id: fetch
         run: |
