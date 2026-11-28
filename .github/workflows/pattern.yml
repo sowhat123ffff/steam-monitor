@@ -176,31 +176,6 @@ jobs:
             --body-file issue_body.md
           echo "created=true" >> "$GITHUB_OUTPUT"
 
-      - name: Close resolved blocked issues
-        if: steps.fetch.outputs.skip != 'true' && steps.resolve.outputs.code == '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # A SHA in an issue title is published when its TOML exists under
-          # pattern/; publish is all-or-nothing, so every token present means
-          # the whole blocked build landed.
-          gh issue list --state open --search "Pattern resolve blocked in:title" \
-            --json number,title \
-            --jq '.[] | "\(.number)\t\(.title)"' | while IFS="$(printf '\t')" read -r num title; do
-            shas=$(echo "$title" | grep -oE '[0-9a-f]{64}' || true)
-            if [ -z "$shas" ]; then continue; fi
-            ok=1
-            for s in $shas; do
-              if [ ! -f "pattern/steamclient/$s.toml" ] && [ ! -f "pattern/steamui/$s.toml" ]; then
-                ok=0
-              fi
-            done
-            if [ "$ok" -eq 1 ]; then
-              gh issue close "$num" \
-                --comment "All SHAs from this issue are now published (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
-            fi
-          done
-
       - name: Publish
         id: publish
         if: steps.fetch.outputs.skip != 'true' && steps.resolve.outputs.code == '0'
@@ -217,6 +192,23 @@ jobs:
           git add pattern/ ipc/ README.md
           git commit -m "Update Steam rule patterns (stable $(ver stable), beta $(ver beta))"
           git push
+
+      - name: Close stale blocked issues
+        if: steps.publish.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # After a successful publish every build fetch saw as unpublished has
+          # landed, so any blocked issue still open names a build that a newer
+          # one superseded; its TOMLs will never be published. Waiting for every
+          # SHA in the title to appear (the old rule) left those open forever.
+          gh issue list --state open --search "Pattern resolve blocked in:title" \
+            --json number,title \
+            --jq '.[] | "\(.number)\t\(.title)"' | while IFS="$(printf '\t')" read -r num title; do
+            [ -n "$num" ] || continue
+            gh issue close "$num" \
+              --comment "Resolve and publish recovered (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). The build in this issue was superseded and will not be published, so closing." || true
+          done
 
       - name: Notify Discord
         # Events that need a human: new build published, a newly filed
