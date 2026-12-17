@@ -98,6 +98,7 @@ HUB_REFS = ["( &src < m_Memory.Base() ) || ( &src >= ( m_Memory.Base() + m_Size 
             "CPICSJobRequestProductInfoUpdate::BParseResponseMessage"]
 BD_STR = "CUserAppManager::BuildDepotDependency"
 UR_STR = "User().RunFrame()"
+PPLU_STR = "BCheckUserLicensesUpdate - package/app info walk"
 SCB_STR = "( hSteamPipeChatDestinationNew == 0 ) || ( hSteamPipeChatDestinationNew != hSteamPipeChatDestinationPrev )"
 MRU_STR = "CUpdateManager::GetMRUApps - Regenerate"
 CC_STR = "CCMInterface::ConnectCompleted()"
@@ -361,6 +362,16 @@ def p2_findcreate(ctx, rb, cm):
 
 
 def p2_pplu(ctx):
+    # The function names itself in a VPROF scope. From 1797451042 it is no
+    # longer a direct callee of User().RunFrame(), and the old rule below
+    # picked an unrelated 83 B9 callee, so OST's license refresh never ran
+    # and injected-but-uninstalled games vanished from the library. On older
+    # builds the string sits in a separate fragment that nothing calls, so
+    # those keep the old rule.
+    walk = {ctx.pdata_root(f) for f in ctx.referencing_funcs(PPLU_STR)}
+    walk = {f for f in walk if f is not None and ctx.callers_map().get(f)}
+    if len(walk) == 1:
+        return next(iter(walk)), None
     ur = ctx.referencing_funcs(UR_STR)
     if len(ur) != 1:
         return None, f"{len(ur)} UR referrers"

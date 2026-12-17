@@ -43,6 +43,7 @@ def mkctx(entries=(), callees=None, callers=None, refs=None,
         prefix_index=lambda n: extra.get("prefix", {}),
         func_of=lambda f: f,
         unwind_function_start=lambda f: extra.get("chain", {}).get(f, f),
+        pdata_root=lambda f: extra.get("chain", {}).get(f, f),
     )
     return ns
 
@@ -234,6 +235,26 @@ class TestClientChain(unittest.TestCase):
                     refs={rp.UR_STR: {U}},
                     callees={U: {P1, P2}},
                     sizes={P1: 0x14, P2: 0x500})
+        self.assertEqual(rp.p2_pplu(ctx), (P1, None))
+
+    def test_pplu_by_vprof_string(self):
+        # 1797451042: the walk is no longer a RunFrame callee; the only 83 B9
+        # callee is unrelated, so the VPROF referrer must win.
+        WALK, FRAG, WRONG, U = 0x5100, 0x5140, 0x5200, 0x6001
+        ctx = mkctx(refs={rp.PPLU_STR: {FRAG}, rp.UR_STR: {U}},
+                    callees={U: {WRONG}}, callers={WALK: {0x7000, 0x7100}},
+                    chain={FRAG: WALK})
+        self.assertEqual(rp.p2_pplu(ctx), (WALK, None))
+
+    def test_pplu_uncalled_vprof_fragment_falls_back(self):
+        # 1794536281: the string sits in a fragment nothing calls.
+        P1, P1E, FRAG, U = 0x5001, 0x5002, 0x5300, 0x6001
+        img = Img()
+        img.put(P1, b"\x41\x56" + b"\x00" * 20 + b"\x83\xb9\x98\x24\x00\x00\x00")
+        img.put(P1E, b"\x00" * 8)
+        ctx = mkctx(entries=[P1, P1E], img=img,
+                    refs={rp.PPLU_STR: {FRAG}, rp.UR_STR: {U}},
+                    callees={U: {P1}}, sizes={P1: 0x14})
         self.assertEqual(rp.p2_pplu(ctx), (P1, None))
 
     def test_recvpkt(self):
