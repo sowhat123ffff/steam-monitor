@@ -25,7 +25,7 @@ Blocked-run triage notes:
   slot by name and takes funcHash and fencepost from that wrapper's first two
   `mov dword ptr [..], imm32`. A `not found by name` or `named by slots` FAIL
   means the wrapper shape changed; check the name strings before touching
-  anything. Never pin a slot number: from 1794266161 the three ticket methods
+  anything. Never pin a slot number: from 1792192922 the three ticket methods
   moved one slot up (106/121/122), and a pinned table read the neighbours'
   constants (GetAppOwnershipTicketData, AdvertiseGame) without failing.
 - Phase-2 window misses: `p2_findcreate` scans the 64KB page holding
