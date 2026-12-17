@@ -20,12 +20,14 @@ Blocked-run triage notes:
 - `steamclient` anchor collisions: candidates can be pinned by prologue
   bytes via `PROLOGUE_PINS` in `tools/resolve_patterns.py` (worked example:
   the 1792192922 beta twins for `CUtlBufferEnsureCapacity`).
-- IPC funcHash/fencepost re-rolls: when a wrapper fails its hash check,
-  extract the new constants from the wrapper's outgoing-buffer writes —
-  each `mov dword ptr [..], imm32` followed by the 4-byte append helper
-  (`call <helper>`); first immediate is funcHash, second is fencepost.
-  Update the channel's `IPC_CONSTANTS` entry in `tools/resolve_ipc.py` and
-  re-run with the same `--channel`.
+- IPC slots and constants are read from the binary, not configured: each
+  vtable wrapper `lea`s its own method name, so the resolver finds a method's
+  slot by name and takes funcHash and fencepost from that wrapper's first two
+  `mov dword ptr [..], imm32`. A `not found by name` or `named by slots` FAIL
+  means the wrapper shape changed; check the name strings before touching
+  anything. Never pin a slot number: from 1794266161 the three ticket methods
+  moved one slot up (106/121/122), and a pinned table read the neighbours'
+  constants (GetAppOwnershipTicketData, AdvertiseGame) without failing.
 - Phase-2 window misses: `p2_findcreate` scans the 64KB page holding
   `KeyValues_ReadAsBinary`, assuming the KeyValues helpers stay on one page.
   When the block shifts and the two land on opposite sides of a boundary
