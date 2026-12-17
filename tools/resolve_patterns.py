@@ -526,37 +526,15 @@ class Ctx:
             if p + 12 > len(buf):
                 break
             begin, end, unwind = struct.unpack_from("<III", buf, p)
-            parent = INVALID_CHAIN
-            # 低 31 位是 UNWIND_INFO 的 RVA，最高位是异常处理器标记。
-            # 带了处理器就不会是链式记录，直接跳过。
-            unwind_rva = unwind & 0x7FFFFFFF
-            if unwind_rva and (unwind & 0x80000000) == 0:
-                uo = self.img.rva2off(unwind_rva)
-                if uo is not None and uo + 4 <= len(buf) and buf[uo] & 0x4:
-                    # 链式记录跟在 UNWIND_INFO 头后面，按 4 字节对齐
-                    co = (uo + 4 + 3) & ~3
-                    if co + 12 <= len(buf):
-                        parent = struct.unpack_from("<I", buf, co)[0]
-            out[begin] = (end, parent)
+            uo = self.img.rva2off(unwind) if unwind else None
+            parent = chained_parent(buf, uo) if uo is not None else None
+            out[begin] = (end, INVALID_CHAIN if parent is None else parent)
         return out
 
     def unwind_function_start(self, f: int) -> int:
         """Follow UNW_FLAG_CHAININFO from a .pdata entry to its function's entry."""
-        img, buf = self.img, self.img.buf
-        off = img.rva2off(img.exc_rva)
-        unwind_of = {}
-        for i in range(img.exc_sz // 12):
-            begin, _end, unwind = struct.unpack_from("<III", buf, off + i * 12)
-            unwind_of[begin] = unwind
-        seen = set()
-        while f in unwind_of and f not in seen:
-            seen.add(f)
-            uo = img.rva2off(unwind_of[f])
-            parent = chained_parent(buf, uo) if uo is not None else None
-            if parent is None:
-                break
-            f = parent
-        return f
+        root = self.pdata_root(f)
+        return f if root is None else root
 
     def pdata_root(self, f: int) -> int | None:
         """顺链找到这个片段所属的主函数起始地址。"""

@@ -402,5 +402,52 @@ class TestSourceRootNormalization(unittest.TestCase):
         self.assertEqual(rp.canon("num >= 0"), "num >= 0")
 
 
+class TestPdataChains(unittest.TestCase):
+    """Ctx's .pdata decoding on real UNWIND_INFO bytes, not stubs."""
+
+    A, B, C, D = 0x1000, 0x1040, 0x5000, 0x1060
+
+    def _ctx(self):
+        img = Img()
+        rf = lambda b, e, u: struct.pack("<III", b, e, u)
+        # A and D: plain unwind info (version 1, no flags, one code).
+        img.put(0x8000, bytes([0x01, 4, 1, 0]) + bytes(4))
+        # B: CHAININFO (0x21), three codes padded to four, parent = A.
+        img.put(0x8010, bytes([0x21, 0, 3, 0]) + bytes(8)
+                + rf(self.A, 0x1040, 0x8000))
+        # C: a cold fragment far away, chained to B (so two hops to A).
+        img.put(0x8030, bytes([0x21, 0, 0, 0]) + rf(self.B, 0x1060, 0x8010))
+        img.put(0x9000, rf(self.A, 0x1040, 0x8000) + rf(self.B, 0x1060, 0x8010)
+                + rf(self.D, 0x1080, 0x8000) + rf(self.C, 0x5020, 0x8030))
+        img.exc_rva, img.exc_sz = 0x9000, 4 * 12
+        ctx = rp.Ctx.__new__(rp.Ctx)
+        ctx.img = img
+        ctx.entries = sorted([self.A, self.B, self.C, self.D])
+        ctx._eset = set(ctx.entries)
+        ctx._pdata_records = ctx._load_pdata_records()
+        return ctx
+
+    def test_pdata_root_follows_chain(self):
+        ctx = self._ctx()
+        self.assertEqual(ctx._pdata_records[self.B], (0x1060, self.A))
+        self.assertEqual(ctx._pdata_records[self.A][1], rp.INVALID_CHAIN)
+        self.assertEqual(ctx.pdata_root(self.A), self.A)
+        self.assertEqual(ctx.pdata_root(self.B), self.A)
+        self.assertEqual(ctx.pdata_root(self.C), self.A)
+        self.assertEqual(ctx.pdata_root(self.D), self.D)
+        self.assertIsNone(ctx.pdata_root(0x7777))
+
+    def test_pdata_chunks_uses_chain(self):
+        # D sits right after B but is its own function; C is far away.
+        self.assertEqual(self._ctx().pdata_chunks(self.B),
+                         [self.A, self.B, self.C])
+
+    def test_unwind_function_start(self):
+        ctx = self._ctx()
+        self.assertEqual(ctx.unwind_function_start(self.C), self.A)
+        self.assertEqual(ctx.unwind_function_start(self.D), self.D)
+        self.assertEqual(ctx.unwind_function_start(0x7777), 0x7777)
+
+
 if __name__ == "__main__":
     unittest.main()
