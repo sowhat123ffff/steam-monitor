@@ -15,6 +15,10 @@ on:
         description: "Send the daily Discord summary now, marked as a test"
         type: boolean
         default: false
+      accept_shapes:
+        description: "Hooks Steam really rewrote, checked by hand: comma-separated names the shape gate lets through (tools/shape_gate.py)"
+        type: string
+        default: ""
 
 concurrency:
   group: pattern
@@ -111,16 +115,29 @@ jobs:
               --dll "bins/$channel/steamclient64.dll" --channel "$channel" \
               --out-dir ipc/ > "resolve_ipc_$channel.log" 2>&1
             CODE_IPC=$?
+            # Shape gate: every hook must be a function entry and still look
+            # like the function published last time under its name.
+            : > "shape_$channel.log"
+            CODE_SHAPE=0
+            if [ "$CODE_SC" -eq 0 ] && [ "$CODE_SUI" -eq 0 ]; then
+              for pair in "steamclient steamclient64.dll" "steamui SteamUI.dll"; do
+                set -- $pair
+                python3 tools/shape_gate.py check --dll "bins/$channel/$2" \
+                  --toml "pattern/$1/$(sha256sum "bins/$channel/$2" | cut -d' ' -f1).toml" \
+                  --baseline "pattern/shapes/$1.json" --accept "$ACCEPT_SHAPES" >> "shape_$channel.log" 2>&1 || CODE_SHAPE=1
+              done
+            fi
             set -e
-            cat "resolve_sc_$channel.log" "resolve_sui_$channel.log" "resolve_ipc_$channel.log"
-            grep -E '^FAIL ' "resolve_sc_$channel.log" "resolve_sui_$channel.log" "resolve_ipc_$channel.log" >> skips.txt || true
-            if [ "$CODE_SC" -ne 0 ] || [ "$CODE_SUI" -ne 0 ] || [ "$CODE_IPC" -ne 0 ]; then
+            cat "resolve_sc_$channel.log" "resolve_sui_$channel.log" "resolve_ipc_$channel.log" "shape_$channel.log"
+            grep -E '^FAIL ' "resolve_sc_$channel.log" "resolve_sui_$channel.log" "resolve_ipc_$channel.log" "shape_$channel.log" >> skips.txt || true
+            if [ "$CODE_SC" -ne 0 ] || [ "$CODE_SUI" -ne 0 ] || [ "$CODE_IPC" -ne 0 ] || [ "$CODE_SHAPE" -ne 0 ]; then
               CODE_ALL=1
             fi
           done
           echo "code=$CODE_ALL" >> "$GITHUB_OUTPUT"
         env:
           STEPS_FETCH_OUTPUTS_CHANNELS: ${{ steps.fetch.outputs.channels }}
+          ACCEPT_SHAPES: ${{ inputs.accept_shapes }}
 
       - name: Commit version records
         if: steps.fetch.outputs.versions_only == 'true'
@@ -189,11 +206,22 @@ jobs:
         env:
           # README timestamps render in runner-local time; pin UTC.
           TZ: UTC
+          STEPS_FETCH_OUTPUTS_CHANNELS: ${{ steps.fetch.outputs.channels }}
+          ACCEPT_SHAPES: ${{ inputs.accept_shapes }}
         run: |
           python3 -c "import json; print(json.dumps({'versions': json.load(open('pattern/versions.json'))}))" > /tmp/readme_data.json
           npx -y knap@0.4.2 render templates/readme.md \
             --data /tmp/readme_data.json --output README.md
           ver() { python3 -c "import json; print(json.load(open('bins/$1/versions.json'))['version'])" 2>/dev/null || echo skipped; }
+          # Record the published shapes; beta last, so the newest build wins.
+          for channel in ${STEPS_FETCH_OUTPUTS_CHANNELS}; do
+            for pair in "steamclient steamclient64.dll" "steamui SteamUI.dll"; do
+              set -- $pair
+              python3 tools/shape_gate.py record --dll "bins/$channel/$2" \
+                --toml "pattern/$1/$(sha256sum "bins/$channel/$2" | cut -d' ' -f1).toml" \
+                --baseline "pattern/shapes/$1.json" --accept "$ACCEPT_SHAPES"
+            done
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pattern/ ipc/ README.md

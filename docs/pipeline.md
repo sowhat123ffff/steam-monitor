@@ -11,8 +11,10 @@ schema (`interface_id` / `vtable_rva` plus per-method `method_index` /
 1. `tools/fetch_client.py` → `bins/<channel>/` (exit 2 = already published, skip)
 2. `tools/resolve_patterns.py` → `pattern/<side>/<sha256>.toml` (any FAIL = nonzero exit)
 3. `tools/resolve_ipc.py` → `ipc/steamclient/<sha256>.toml` (any FAIL = nonzero exit)
-4. Any FAIL → nothing published, an issue is filed, re-run via `workflow_dispatch`
-5. On success: `README.md` is re-rendered (knap, do not hand-edit) and committed with `pattern/` + `ipc/`
+4. `tools/shape_gate.py check` → every pattern entry against `pattern/shapes/<side>.json` (see "Shape gate")
+5. Any FAIL → nothing published, an issue is filed, re-run via `workflow_dispatch`
+6. On success: `tools/shape_gate.py record` updates `pattern/shapes/`, `README.md` is re-rendered
+   (knap, do not hand-edit), and both are committed with `pattern/` + `ipc/`
 
 Blocked-run triage notes:
 - Duplicate prevention: one open issue per beta SHA pair; a green publish
@@ -53,6 +55,38 @@ Blocked-run triage notes:
   for that exact prologue is the fallback worth trying before touching the
   call-graph rule.
 
+## Shape gate
+
+A resolver rule can land on the wrong function without failing: on
+2026-12-17 users got `CSteamUIAppControllerRunFrame` on a chained prologue
+fragment (Steam crashed at launch; eight beta SteamUI builds from 1795048523
+and stable 1797451042) and `ProcessPendingLicenseUpdates` on an unrelated
+function (eight steamclient builds, empty library). `tools/shape_gate.py`
+checks each entry before publish:
+
+- **entry**: the rva must start a primary .pdata record or sit in none (a
+  leaf). A chained fragment is the real function minus its prologue, so its
+  shape still matches; this check is what catches it. Never accepted.
+- **shape**: the function's instructions, chained fragments included, with
+  registers, numbers and addresses masked, compared (difflib ratio) with the
+  shape recorded for the same name at the last publish. Below 0.4 fails.
+
+Calibration (stable steamclient 1792192922..1797451042, 509 same-name pairs
+between consecutive builds; SteamUI 1797291921..1797451042): real functions
+score 1.00 at the median and 0.44 or more, except at 1795048523, where Steam's
+build changed shape wholesale and `ProcessPendingLicenseUpdates` (0.11) and
+`KeyValues_ReadAsBinary` (0.17) scored low while correct. The wrong
+`ProcessPendingLicenseUpdates` picks score 0.12-0.21. So the gate cannot tell
+a rewrite from a wrong pick; it stops the publish at the build where a
+function changed so a person looks.
+
+When it fails on a function Steam really rewrote: confirm the pick by hand
+(anchor string, callers, disassembly against the previous build), then re-run
+the workflow with `accept_shapes=<Name,...>`. Accepted names skip the shape
+check (never the entry check) and their recorded shape is replaced.
+`pattern/shapes/` started from stable 1797451042; a name with no recorded
+shape passes and gets one.
+
 No TOMLs are shipped or fetched — every hook derives from the DLLs alone.
 `tools/migrate_patterns.py` is a seed-era analysis aid, not in the pipeline.
 
@@ -65,4 +99,6 @@ python3 tools/resolve_patterns.py resolve \
   --dll bins/stable/steamclient64.dll --side steamclient --out-dir pattern/
 python3 tools/resolve_ipc.py resolve \
   --dll bins/stable/steamclient64.dll --channel stable --out-dir ipc/
+python3 tools/shape_gate.py check --dll bins/stable/steamclient64.dll \
+  --toml pattern/steamclient/<sha256>.toml --baseline pattern/shapes/steamclient.json
 ```
