@@ -1,4 +1,5 @@
 import importlib.util
+import struct
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -41,6 +42,7 @@ def mkctx(entries=(), callees=None, callers=None, refs=None,
         ff15_refs=lambda slots: extra.get("ff15", {}),
         prefix_index=lambda n: extra.get("prefix", {}),
         func_of=lambda f: f,
+        unwind_function_start=lambda f: extra.get("chain", {}).get(f, f),
     )
     return ns
 
@@ -280,6 +282,21 @@ class TestSteamUiPickers(unittest.TestCase):
                     rstrings={0xD002: list(rp.COLDWANT)},
                     callees={0xD002: {0xD003}}, sizes={0xD001: 0x16})
         self.assertEqual(rp.p2_runframe(ctx, 0xD003), (0xD001, None))
+
+    def test_runframe_prev_chained_fragment(self):
+        # 1797451042: prev is the chained half of a split prologue.
+        ctx = mkctx(entries=[0xD000, 0xD009, 0xD030],
+                    rstrings={0xD030: list(rp.COLDWANT)},
+                    callees={0xD030: {0xD003}}, sizes={0xD009: 0x1B},
+                    chain={0xD009: 0xD000})
+        self.assertEqual(rp.p2_runframe(ctx, 0xD003), (0xD000, None))
+
+    def test_chained_parent(self):
+        # 0x703639 in steamui 1797451042: flags=CHAININFO, 7 codes -> pad to 8.
+        info = bytes([0x21, 0x1B, 7, 0]) + bytes(16)
+        info += struct.pack("<III", 0x703630, 0x703639, 0x1234)
+        self.assertEqual(rp.chained_parent(info, 0), 0x703630)
+        self.assertIsNone(rp.chained_parent(bytes([0x01, 9, 2, 0]) + bytes(16), 0))
 
     def test_shouldshow(self):
         F, B, T1, T2, S = 0xE010, 0xE020, 0xE011, 0xE012, 0xE013

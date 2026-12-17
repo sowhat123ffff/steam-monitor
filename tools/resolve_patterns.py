@@ -128,6 +128,21 @@ def filter_prologue(ctx, funcs, pin):
     return ok
 
 
+def chained_parent(buf, uo: int) -> int | None:
+    """BeginAddress of the parent entry if the UNWIND_INFO at uo is chained.
+
+    Byte 0 is Version | Flags << 3 (UNW_FLAG_CHAININFO = 4); the parent
+    RUNTIME_FUNCTION follows the unwind codes, padded to an even count.
+    """
+    if uo + 4 > len(buf) or not ((buf[uo] >> 3) & 0x4):
+        return None
+    count = buf[uo + 2]
+    co = uo + 4 + 2 * (count + (count & 1))
+    if co + 12 > len(buf):
+        return None
+    return struct.unpack_from("<I", buf, co)[0]
+
+
 def _only(cands, what):
     cands = list(cands)
     if len(cands) == 1:
@@ -183,7 +198,9 @@ def p2_runframe(ctx, appid):
     prev = ctx.entries[i - 1]
     if ctx.func_size(prev) > 0x20:
         return None, f"RunFrame prev too big {prev:#x}"
-    return prev, None
+    # 1797451042 split the prologue: prev is a chained fragment that starts
+    # after `mov rax, rsp`; hooking it left rax garbage and crashed Steam.
+    return ctx.unwind_function_start(prev), None
 
 
 def p2_rf32(ctx, F):
@@ -522,6 +539,24 @@ class Ctx:
                         parent = struct.unpack_from("<I", buf, co)[0]
             out[begin] = (end, parent)
         return out
+
+    def unwind_function_start(self, f: int) -> int:
+        """Follow UNW_FLAG_CHAININFO from a .pdata entry to its function's entry."""
+        img, buf = self.img, self.img.buf
+        off = img.rva2off(img.exc_rva)
+        unwind_of = {}
+        for i in range(img.exc_sz // 12):
+            begin, _end, unwind = struct.unpack_from("<III", buf, off + i * 12)
+            unwind_of[begin] = unwind
+        seen = set()
+        while f in unwind_of and f not in seen:
+            seen.add(f)
+            uo = img.rva2off(unwind_of[f])
+            parent = chained_parent(buf, uo) if uo is not None else None
+            if parent is None:
+                break
+            f = parent
+        return f
 
     def pdata_root(self, f: int) -> int | None:
         """顺链找到这个片段所属的主函数起始地址。"""
