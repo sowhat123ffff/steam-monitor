@@ -1,7 +1,7 @@
 {
  "BBuildAndAsyncSendFrame": {
-  "rva": "0xe31770",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xe31a50",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "push R",
@@ -162,8 +162,8 @@
   ]
  },
  "BuildDepotDependency": {
-  "rva": "0x59f210",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x59f370",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "mov qword ptr [R + N], R",
@@ -229,8 +229,8 @@
   ]
  },
  "BuildSpawnEnvBlock": {
-  "rva": "0xae1e00",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xae20e0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -535,8 +535,8 @@
   ]
  },
  "CUtlBufferEnsureCapacity": {
-  "rva": "0xde2680",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xde2960",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -621,7 +621,7 @@
  },
  "CUtlMemoryGrow": {
   "rva": "0x1855f0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -703,8 +703,8 @@
   ]
  },
  "CheckAppOwnership": {
-  "rva": "0xac8420",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xac8700",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "mov dword ptr [R + N], R",
@@ -1009,8 +1009,8 @@
   ]
  },
  "CloseAppCloud": {
-  "rva": "0xb2dfb0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xb2e290",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -1101,8 +1101,8 @@
   ]
  },
  "ConfigStoreGetBinary": {
-  "rva": "0x6a9500",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x6a97e0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "push R",
    "push R",
@@ -1203,8 +1203,8 @@
   ]
  },
  "DepotLicenseGate": {
-  "rva": "0xac1f70",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xac2250",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "push R",
    "push R",
@@ -1296,7 +1296,7 @@
  },
  "GetAppDataFromAppInfo": {
   "rva": "0x58fa40",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "push R",
    "push R",
@@ -1466,8 +1466,8 @@
   ]
  },
  "GetAppIDForCurrentPipe": {
-  "rva": "0xa77c80",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xa77f60",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, dword ptr [R + N]",
    "cmp R, -N",
@@ -1489,7 +1489,7 @@
  },
  "GetOrAddAppData": {
   "rva": "0x590d60",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov dword ptr [R + N], R",
    "sub R, N",
@@ -1599,7 +1599,7 @@
  },
  "GetPackageInfo": {
   "rva": "0x590ee0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov dword ptr [R + N], R",
@@ -1673,8 +1673,8 @@
   ]
  },
  "GetPipeClient": {
-  "rva": "0x983410",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x9836f0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "test R, R",
    "je N",
@@ -1696,8 +1696,8 @@
   ]
  },
  "IPCProcessMessage": {
-  "rva": "0x982a10",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x982cf0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -1880,8 +1880,8 @@
   ]
  },
  "KeyValues_FindOrCreateKey": {
-  "rva": "0xe68cb0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xe68f90",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "mov qword ptr [R + N], R",
@@ -2054,8 +2054,8 @@
   ]
  },
  "KeyValues_ReadAsBinary": {
-  "rva": "0xe6c1c0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xe6c4a0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "mov byte ptr [R + N], R",
@@ -2097,12 +2097,19 @@
    "pop R",
    "ret",
    "nop",
-   "pushfq"
+   "jl N",
+   "out N, R",
+   "bswap R",
+   "out N, R",
+   "and R, R",
+   "out N, R",
+   "retfq",
+   "out N, R"
   ]
  },
  "LoadDepotDecryptionKey": {
-  "rva": "0x6a9500",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x6a97e0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "push R",
    "push R",
@@ -2204,7 +2211,7 @@
  },
  "LoadPackage": {
   "rva": "0x58bee0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov dword ptr [R + N], R",
    "push R",
@@ -2509,8 +2516,8 @@
   ]
  },
  "MarkLicenseAsChanged": {
-  "rva": "0xad5470",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xad5750",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov dword ptr [R + N], R",
@@ -2658,8 +2665,8 @@
   ]
  },
  "OptedInMask": {
-  "rva": "0x6d4600",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x6d48e0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov dword ptr [R + N], R",
    "push R",
@@ -2871,8 +2878,8 @@
   ]
  },
  "PchMsgNameFromEMsg": {
-  "rva": "0xe15590",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xe15870",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -2921,8 +2928,8 @@
   ]
  },
  "ProcessPendingLicenseUpdates": {
-  "rva": "0xabe950",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xabec30",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -3227,8 +3234,8 @@
   ]
  },
  "RecvPkt": {
-  "rva": "0x68cfe0",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0x68d2c0",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov R, R",
    "push R",
@@ -3263,16 +3270,12 @@
    "pop R",
    "ret",
    "nop dword ptr [R]",
-   "sub R, N",
-   "shr byte ptr [R], R",
-   "mov R, R",
-   "push N",
-   "add R, R"
+   "or R, N"
   ]
  },
  "SendCallbackToPipe": {
-  "rva": "0xa7cd20",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xa7d000",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "push R",
    "push R",
@@ -3314,8 +3317,8 @@
   ]
  },
  "SpawnProcess": {
-  "rva": "0xae3920",
-  "sha": "ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5",
+  "rva": "0xae3c00",
+  "sha": "39df488f4ce22a437be38435d1970ee0d37867d025c05ab1bd5ca7d383297a8a",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
