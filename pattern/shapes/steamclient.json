@@ -1,7 +1,7 @@
 {
  "BBuildAndAsyncSendFrame": {
   "rva": "0xe31a50",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "push R",
@@ -163,7 +163,7 @@
  },
  "BuildDepotDependency": {
   "rva": "0x59f370",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "mov qword ptr [R + N], R",
@@ -230,7 +230,7 @@
  },
  "BuildSpawnEnvBlock": {
   "rva": "0xae20e0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -536,7 +536,7 @@
  },
  "CUtlBufferEnsureCapacity": {
   "rva": "0xde2960",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -621,7 +621,7 @@
  },
  "CUtlMemoryGrow": {
   "rva": "0x1855f0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -704,7 +704,7 @@
  },
  "CheckAppOwnership": {
   "rva": "0xac8700",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "mov dword ptr [R + N], R",
@@ -1010,7 +1010,7 @@
  },
  "CloseAppCloud": {
   "rva": "0xb2e290",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -1102,7 +1102,7 @@
  },
  "ConfigStoreGetBinary": {
   "rva": "0x6a97e0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "push R",
    "push R",
@@ -1204,7 +1204,7 @@
  },
  "DepotLicenseGate": {
   "rva": "0xac2250",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "push R",
    "push R",
@@ -1296,7 +1296,7 @@
  },
  "GetAppDataFromAppInfo": {
   "rva": "0x58fa40",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "push R",
    "push R",
@@ -1467,7 +1467,7 @@
  },
  "GetAppIDForCurrentPipe": {
   "rva": "0xa77f60",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, dword ptr [R + N]",
    "cmp R, -N",
@@ -1489,7 +1489,7 @@
  },
  "GetOrAddAppData": {
   "rva": "0x590d60",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov dword ptr [R + N], R",
    "sub R, N",
@@ -1599,7 +1599,7 @@
  },
  "GetPackageInfo": {
   "rva": "0x590ee0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov dword ptr [R + N], R",
@@ -1674,7 +1674,7 @@
  },
  "GetPipeClient": {
   "rva": "0x9836f0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "test R, R",
    "je N",
@@ -1697,7 +1697,7 @@
  },
  "IPCProcessMessage": {
   "rva": "0x982cf0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -1881,7 +1881,7 @@
  },
  "KeyValues_FindOrCreateKey": {
   "rva": "0xe68f90",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "mov qword ptr [R + N], R",
@@ -2055,7 +2055,7 @@
  },
  "KeyValues_ReadAsBinary": {
   "rva": "0xe6c4a0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "mov byte ptr [R + N], R",
@@ -2109,7 +2109,7 @@
  },
  "LoadDepotDecryptionKey": {
   "rva": "0x6a97e0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "push R",
    "push R",
@@ -2211,7 +2211,7 @@
  },
  "LoadPackage": {
   "rva": "0x58bee0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov dword ptr [R + N], R",
    "push R",
@@ -2517,7 +2517,7 @@
  },
  "MarkLicenseAsChanged": {
   "rva": "0xad5750",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov dword ptr [R + N], R",
@@ -2666,7 +2666,7 @@
  },
  "OptedInMask": {
   "rva": "0x6d48e0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov dword ptr [R + N], R",
    "push R",
@@ -2879,7 +2879,7 @@
  },
  "PchMsgNameFromEMsg": {
   "rva": "0xe15870",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -2929,7 +2929,7 @@
  },
  "ProcessPendingLicenseUpdates": {
   "rva": "0xabec30",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -3235,7 +3235,7 @@
  },
  "RecvPkt": {
   "rva": "0x68d2c0",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov R, R",
    "push R",
@@ -3275,7 +3275,7 @@
  },
  "SendCallbackToPipe": {
   "rva": "0xa7d000",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "push R",
    "push R",
@@ -3318,7 +3318,7 @@
  },
  "SpawnProcess": {
   "rva": "0xae3c00",
-  "sha": "2c61298adc6d354c115070299018001e925fe9d73a73f362a73604adcb0e9076",
+  "sha": "86733271337f4da121be79dbf1112373ffe1dc96484e4f5d8882f4bdafe0a8b1",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
