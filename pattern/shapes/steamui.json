@@ -1,7 +1,7 @@
 {
  "AddProtobufAsBinary": {
   "rva": "0xb12f30",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "push R",
    "push R",
@@ -82,7 +82,7 @@
  },
  "BuildCompleteAppOverviewChange": {
   "rva": "0x6eb6e0",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -388,7 +388,7 @@
  },
  "CSteamUIAppControllerRunFrame": {
   "rva": "0x7030a0",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov R, R",
    "push R",
@@ -415,7 +415,7 @@
  },
  "FillInAppOverview": {
   "rva": "0x6f2570",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -721,7 +721,7 @@
  },
  "GetAppByID": {
   "rva": "0x6f4e70",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov dword ptr [R + N], R",
    "push R",
@@ -840,7 +840,7 @@
  },
  "GetTopManager": {
   "rva": "0x7145a0",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov R, qword ptr [rip]",
    "ret"
@@ -848,7 +848,7 @@
  },
  "LoadModuleWithPath": {
   "rva": "0x996fc0",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov qword ptr [R + N], R",
    "push R",
@@ -993,7 +993,7 @@
  },
  "MarkAppChange": {
   "rva": "0x788850",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov dword ptr [R + N], R",
    "sub R, N",
@@ -1028,7 +1028,7 @@
  },
  "RepeatedFieldUint32_Add": {
   "rva": "0x7e79c0",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "mov qword ptr [R + N], R",
    "mov qword ptr [R + N], R",
@@ -1063,7 +1063,7 @@
  },
  "ShouldShowAppInLibrary": {
   "rva": "0x6bf930",
-  "sha": "8f56c8bc2de00ebc5768a3eedc3220a762f80a492d27a485f58e1379fb3c9145",
+  "sha": "1c29a46ef02dbadf50b1b5c240b9f883b03b875347182dee18e50e575f7b557d",
   "shape": [
    "push R",
    "sub R, N",
